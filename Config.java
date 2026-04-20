@@ -33,5 +33,29 @@ public class Config {
             System.out.println("Error leyendo configuracion: " + e.getMessage());
         }
     }
+
+    public int getNi() {
+        return ni;
+    }
+
+    public int getBase() {
+        return base;
+    }
+
+    public int getNc() {
+        return nc;
+    }
+
+    public int getNs() {
+        return ns;
+    }
+
+    public int getTam1() {
+        return tam1;
+    }
+
+    public int getTam2() {
+        return tam2;
+    }
     
 }
