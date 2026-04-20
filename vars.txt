@@ -1,0 +1,6 @@
+ni=5
+base=10
+nc=3
+ns=4
+tam1=20
+tam2=15
