@@ -26,6 +26,8 @@ public class BuzonLimitado {
         while (queue.isEmpty()) {
             wait();
         }
-        return queue.poll();
+        Event e = queue.poll();
+        notifyAll();
+        return e;
     }
 }

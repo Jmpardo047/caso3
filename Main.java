@@ -21,11 +21,7 @@ public class Main {
             buzonesConsolidacion[i] = new BuzonLimitado(cfg.getTam2());
         }
 
-        int totalEventos = 0;
-        for (int i = 1; i <= cfg.getNi(); i++) {
-            totalEventos += cfg.getBase() * i;
-        }
-
+        int totalEventos = cfg.getNi() * cfg.getBase();
         Server[] servidores = new Server[cfg.getNs()];
         for (int i = 0; i < cfg.getNs(); i++) {
             servidores[i] = new Server(buzonesConsolidacion[i]);
