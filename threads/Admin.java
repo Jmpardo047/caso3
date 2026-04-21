@@ -20,7 +20,10 @@ public class Admin extends Thread {
     public void run() {
         try {
             while (true) {
-                Event e = buzonAlertas.retirar();
+                Event e;
+                while ((e = buzonAlertas.tryRetirar()) == null) {
+                    Thread.yield();
+                }
 
                 if(e.esFin()){
                     for (int i = 0; i < nc; i++) {

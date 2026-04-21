@@ -22,6 +22,15 @@ public class BuzonLimitado {
         notifyAll();
     }
 
+    public synchronized boolean enterIfNotFull(Event e) {
+        if (queue.size() == maxSize) {
+            return false;
+        }
+        queue.add(e);
+        notifyAll();
+        return true;
+    }
+
     public synchronized Event retirar() throws InterruptedException {
         while (queue.isEmpty()) {
             wait();

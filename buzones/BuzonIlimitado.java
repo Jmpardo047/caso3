@@ -22,4 +22,8 @@ public class BuzonIlimitado {
         }
         return queue.poll();
     }
+    
+    public synchronized Event tryRetirar() {
+        return queue.isEmpty() ? null : queue.poll();
+    }
 }
